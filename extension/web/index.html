@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self';">
+<title>Code Doctor · Debugging studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap flex"><strong class="brand"><b>✚</b> Code Doctor</strong>
+<div class="flex"><select id="level" aria-label="Explanation level"><option>Beginner</option><option>Builder</option><option>Advanced</option></select>
+<button id="language">हिन्दी</button></div></div></header>
+<main class="wrap">
+<div class="intro"><small data-t="studio"></small>
+<h1 data-t="title"></h1><p data-t="tag"></p></div>
+<div class="columns">
+<section class="editor">
+<div class="flex"><h2 data-t="input"></h2><select id="lang" aria-label="Programming language"><option value="python">Python</option><option value="javascript">JavaScript</option><option value="java">Java</option><option value="csharp">C#</option></select></div>
+<p id="task"></p>
+<textarea id="code" maxlength="10000" rows="7" spellcheck="false" aria-label="Code or error"></textarea>
+<div class="actions"><button class="main" id="check" data-t="check"></button><button id="example" data-t="example"></button><button id="setup" data-t="setup"></button></div>
+<p class="muted" data-t="privacy"></p>
+<div id="mark"></div>
+</section>
+<section id="coach" aria-live="polite"></section>
+</div>
+<section class="history"><div class="flex"><h2 data-t="history"></h2><button id="clear" data-t="clear"></button></div><p data-t="counts"></p><div id="stats" class="actions"></div><p id="saved"></p></section>
+<footer data-t="limits"></footer>
+</main>
+<script src="doctor.js"></script><script src="app.js"></script>
+</body></html>

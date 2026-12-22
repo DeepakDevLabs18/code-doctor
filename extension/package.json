@@ -1,0 +1,17 @@
+{
+  "name": "code-doctor",
+  "displayName": "Code Doctor • Debugging Studio",
+  "publisher": "deepakdevlabs18",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Offline English and Hindi debugging practice with visual traces.",
+  "repository": {"type": "git", "url": "https://github.com/DeepakDevLabs18/code-doctor.git"},
+  "engines": {"vscode": "^1.85.0"},
+  "main": "./extension.js",
+  "categories": ["Education"],
+  "activationEvents": ["onCommand:codeDoctor.inspect"],
+  "contributes": {
+    "commands": [{"command": "codeDoctor.inspect", "title": "Code Doctor: Explain Selection"}],
+    "menus": {"editor/context": [{"command":"codeDoctor.inspect","when":"editorHasSelection","group":"navigation@9"}]}
+  }
+}

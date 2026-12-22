@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fa;color:#17263d;font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:1210px;margin:auto;padding:0 28px}
+header{background:white;border-bottom:1px solid #dde5ef;padding:15px 0}
+.flex,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flex{justify-content:space-between}
+.brand{font-size:21px;letter-spacing:-.7px}
+.brand b{color:white;background:#087766;padding:4px 9px;border-radius:10px;margin-right:5px}
+.intro{margin:32px 0 25px}
+h1{font-size:clamp(31px,4.5vw,52px);letter-spacing:-.045em;line-height:1.2;margin:6px 0}
+h2,h3,p{margin:6px 0 12px}
+h2{font-size:20px}
+h3{font-size:16px;margin:18px 0 3px}
+small{color:#087766;letter-spacing:1.5px;font-size:12px;font-weight:800}
+p,footer{color:#43546c}
+.columns{display:grid;grid-template-columns:1.13fr 1fr;gap:20px;align-items:start}
+section{background:white;border:1px solid #dce4ee;border-radius:20px;padding:25px;min-width:0;box-shadow:0 4px 15px #162c4c05}
+button,select{background:white;font:600 14px/1.4 system-ui,sans-serif;color:#223757;padding:10px 13px;border:1px solid #cfd9e6;border-radius:10px;cursor:pointer;min-height:43px;max-width:100%}
+button:hover{background:#e6f3f1}
+.main{background:#087766;color:white;border-color:#087766}
+.main:hover{background:#07594d}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+textarea,pre{font:15px/1.75 ui-monospace,monospace;tab-size:4;background:#15253e;color:#ecf4ff;padding:16px;border:0;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;display:block;margin:12px 0 16px;resize:vertical}
+pre span{display:block;padding:2px 6px}
+pre em{font-style:normal;color:#b7cbea;display:inline-block;min-width:34px;user-select:none}
+.error{background:#6a313d;color:#fff2dc;border-left:4px solid #ff9879}
+.active{background:#096458;border-left:4px solid #70edc6}
+.badge{color:#a02d19;background:#ffefe9;padding:5px 10px;border-radius:7px;display:inline-block;font-weight:700;font-size:14px;margin-bottom:10px}
+.hint{padding:13px;background:#fff3d0;color:#694307;border-radius:9px}
+.good{color:#076154;background:#e5f7f1;padding:12px;border-radius:10px}
+.muted,footer,.history p{font-size:14px}
+.muted{margin:15px 0}
+.history{margin-top:20px}
+footer{padding:20px 0 44px}
+#task:empty,#saved:empty{display:none}
+#task{margin-top:12px;font-weight:600}
+[lang=hi] h1{letter-spacing:0}
+@media(max-width:820px){.columns{grid-template-columns:1fr}.wrap{padding:0 14px}section{padding:17px}.intro{margin:20px 0}textarea,pre{font-size:14px}}
