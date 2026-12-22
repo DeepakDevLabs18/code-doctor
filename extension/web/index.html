@@ -12,6 +12,34 @@
 <div class="flex"><select id="level" aria-label="Explanation level"><option>Beginner</option><option>Builder</option><option>Advanced</option></select>
 <button id="language">हिन्दी</button></div></div></header>
 <main class="wrap">
+<nav id="tabs" class="actions">
+<button id="debugTab" data-lens="Debug a snippet|कोड जाँचें"></button>
+<button id="impactTab" data-lens="ImpactLens · Explore a project|ImpactLens · प्रोजेक्ट देखें"></button>
+</nav>
+<div id="lens" hidden>
+<div class="lead">
+<small>IMPACTLENS &nbsp; / &nbsp; LOCAL ANALYSIS</small>
+<h1 data-lens="What could this change affect?|इस बदलाव का असर कहाँ होगा?"></h1>
+<p data-lens="Try the demo. Change the argument count from 1 to 2, then select the flagged call to see its source.|उदाहरण में आर्ग्युमेंट की गिनती 1 से 2 करें। फिर कोड देखने के लिए दिखाई गई कॉल चुनें।"></p>
+<div class="actions">
+<button id="exampleLens" data-lens="Reload demo|उदाहरण दोबारा खोलें"></button>
+<label for="folder" data-lens="Open folder locally|स्थानीय फ़ोल्डर खोलें"></label>
+<input type="file" id="folder" webkitdirectory multiple>
+<span id="busy" role="status"></span>
+</div></div>
+<section>
+<div class="controls">
+<label><span data-lens="Search by name or file|नाम या फ़ाइल खोजें"></span> <span id="matches"></span><input id="find" type="search" placeholder="ReadAttendance"></label>
+<label><span data-lens="Change target|बदलाव का लक्ष्य"></span><select id="symbol"></select></label>
+<label><span data-lens="Proposed arguments|नए आर्ग्युमेंट"></span><input id="arity" type="number" min="0" max="99" step="1"></label>
+<button class="main" id="export" data-lens="Export review ↓|रिपोर्ट डाउनलोड करें"></button>
+</div>
+<p id="coverage"></p>
+<div id="summary" aria-live="polite"></div>
+</section>
+<p class="muted" data-lens="Static estimates only. Select a small C#, JS, TS or SQL folder. Names must be unique. Dynamic calls and overloads can be missed. Up to 400 files, 300 KB each, 6 MB total. Nothing is uploaded.|यह अनुमान है। छोटा C#, JS, TS या SQL फ़ोल्डर चुनें। एक जैसे नाम और डायनेमिक कॉल छूट सकते हैं। सीमा 400 फ़ाइलें, प्रत्येक 300 KB और कुल 6 MB। कोई अपलोड नहीं।"></p>
+<div class="lensgrid"><section id="map"></section><div><section id="plan"></section><section id="evidence"></section></div></div>
+</div>
 <div class="intro"><small data-t="studio"></small>
 <h1 data-t="title"></h1><p data-t="tag"></p></div>
 <div class="columns">
@@ -29,4 +57,4 @@
 <footer data-t="limits"></footer>
 </main>
 <script src="doctor.js"></script><script src="app.js"></script>
-</body></html>
+<script src="impact.js"></script><script src="lens.js"></script></body></html>

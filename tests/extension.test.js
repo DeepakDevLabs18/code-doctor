@@ -21,7 +21,7 @@ test('VS Code command, selection boundaries and resource packaging',()=>{
   const html=webview.html;
   assert.ok(!html.includes('<img'));
   assert.equal(JSON.parse(html.match(/id="initial">(.+?)<\/script>/)[1]).text,editor.document.getText());
-  assert.equal((html.match(/<script nonce=/g)||[]).length,3);
+  assert.equal((html.match(/<script nonce=/g)||[]).length,5);
   for(const file of ['style.css','doctor.js','app.js'])assert.ok(html.includes('https://webview.local/'+file));
   editor.document.getText=()=> 'x'.repeat(10001);
   command();assert.ok(warning);

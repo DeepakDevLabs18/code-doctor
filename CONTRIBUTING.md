@@ -20,3 +20,5 @@ Run the browser test again with the environment variable PAGE set to code-doctor
 3. Write the symptom, reason, hint, repair, prevention tip and technical caveat in English and Hindi. Have a fluent reader check the terms.
 4. Keep detection local. Never evaluate pasted source. Use textContent for learner input.
 5. Run the tests, rebuild both artifacts and describe any skipped checks in the pull request.
+
+For ImpactLens also run **node --test tests/impact.test.js** and **python tests/lens_browser.py**. The latter checks both HTML versions. The Git fixture uses a disposable temporary directory. Add both positive and negative examples for new parsing rules.

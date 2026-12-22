@@ -27,7 +27,7 @@ with ZipFile('code-doctor.vsix','w',ZIP_DEFLATED) as z:
     z.writestr("extension.vsixmanifest",manifest)
     z.writestr("[Content_Types].xml",'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
                ''.join(f'<Default Extension="{k}" ContentType="{v}"/>' for k,v in types.items())+'</Types>')
-    for name in ['extension.js','package.json','web/doctor.js','web/app.js','web/index.html','web/style.css']:
+    for name in ['extension.js','package.json','web/doctor.js','web/app.js','web/impact.js','web/lens.js','web/index.html','web/style.css']:
         z.write(ext/name)
     z.write('LICENSE','extension/LICENSE.txt')
     z.write('README.md','extension/README.md')
@@ -37,7 +37,7 @@ import base64
 import hashlib
 web=ext/"web"
 html=(web/"index.html").read_text(encoding="utf-8")
-for name in ["style.css","doctor.js","app.js"]:
+for name in ["style.css","doctor.js","app.js","impact.js","lens.js"]:
     content=(web/name).read_text(encoding="utf-8")
     digest=base64.b64encode(hashlib.sha256(content.encode()).digest()).decode()
     if name.endswith(".css"):

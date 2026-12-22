@@ -20,7 +20,7 @@ exports.activate = context => {
     view.html = source.replace("script-src 'self'; style-src 'self';",
         "script-src 'nonce-"+nonce+"'; style-src "+view.cspSource+";")
       .replace('href="style.css"',()=> 'href="'+url('style.css')+'"')
-      .replace(/<script src="(doctor.js|app.js)">/g,(_,file)=>
+      .replace(/<script src="(doctor.js|app.js|impact.js|lens.js)">/g,(_,file)=>
         '<script nonce="'+nonce+'" src="'+url(file)+'">')
       .replace('<body>',()=>'<body><script nonce="'+nonce+'" type="application/json" id="initial">'+data+'</script>');
   }));

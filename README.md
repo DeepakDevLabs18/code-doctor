@@ -2,9 +2,42 @@
 
 **Understand your errors. Learn from your mistakes. Become a better developer.**
 
+Use **Debug a snippet** to learn from errors or **ImpactLens** to review a project change offline.
+
 Stuck on a Python error? Find the line, ask for a clue, try your own repair, then predict what the program will print. Switch between **English and हिन्दी** at any point.
 
 [Download offline app](https://github.com/DeepakDevLabs18/code-doctor/raw/refs/heads/main/code-doctor.html) · [Download VS Code extension](https://github.com/DeepakDevLabs18/code-doctor/raw/refs/heads/main/code-doctor.vsix) · [Source ZIP](https://github.com/DeepakDevLabs18/code-doctor/archive/refs/heads/main.zip)
+
+## New in 0.2 · ImpactLens
+
+**What could break if you change one function?** Open **ImpactLens** in the [offline app](https://github.com/DeepakDevLabs18/code-doctor/raw/refs/heads/main/code-doctor.html). Try it on a fictional school dashboard before opening your own project.
+
+1. Change **Proposed arguments** for **ReadAttendance** from 1 to 2.
+2. Click **Services/Report.cs:2** to inspect the caller still passing one argument. No files are edited.
+3. Follow the path through the API, frontend and database. Check the two suggested tests. Export a Markdown review for a teammate.
+
+![ImpactLens preview showing one call to inspect and two candidate tests](impact.png)
+
+**For your own code** — Choose a small project folder in a desktop browser with directory selection. Search for a function by name or path. Source stays in memory. Exported reviews include paths, identifiers, line numbers and route names. Review them before sharing.
+
+**For Git users** — Keep a copy of [impact.cjs](impact.cjs) together with [extension/web/impact.js](extension/web/impact.js) in the downloaded repository. From the root of your own Git project, after staging a change, run with Node 20+ and Git installed.
+
+~~~sh
+node /path/to/code-doctor/impact.cjs
+node /path/to/code-doctor/impact.cjs --fail-on-mismatch
+~~~
+
+The command compares HEAD with the Git index. It checks changed positional parameter counts and lists prior callers for removed or renamed functions. It ignores unstaged edits and requires an existing commit. With the flag, exit 1 means at least one possible count mismatch on a changed signature. Exit 2 means the check could not complete. Exit 0 does not prove compatibility.
+
+### How to read the map
+
+- Each edge is a candidate link from a call site or a literal string. Steps count links from the selected symbol. One shortest path per reachable symbol is retained. The highlighted chain is one example. Counts include test functions and file-level calls.
+- Recognizes common C#, JavaScript and TypeScript function declarations, simple matching HTTP route strings and C# calls to named SQL procedures. Table references come from simple SQL statements. Test suggestions use file names and call paths. The tool does not run tests or measure coverage.
+- This is a heuristic scanner. It skips nonunique names, and can miss multiline calls, type-specific dispatch, generated code, framework routing, dynamic SQL and aliases. Optional arguments, overloads, comments and strings can cause misleading results. Verify findings with your build and tests.
+- Scan a focused subtree for best results. Up to 400 supported files, 300 KB each and 6 MB total. Long lines over 3,000 characters are skipped. Common dependency and build directories are filtered out. The browser shows partial coverage at the limit. The Git command stops on size overflow. The picker shows up to 350 matches and the map displays up to 100 links per direction.
+- The browser app is the recommended folder experience. Webview file pickers and downloads may vary in VS Code. Use the CLI for staged changes. Git comparison and exported reports currently use English.
+
+## Debug a snippet
 
 ![English lesson with line 2 marked in red and a hint before the solution](preview.png)
 
@@ -59,7 +92,7 @@ Try pasting **def square(a):return a * aprint(square(5))** on one line. This is 
 
 All levels offer hints before revealing the repair. A repair is a suggestion. It never overwrites your document.
 
-## What version 0.1 can do
+## Debugging coverage
 
 | Input | Examples |
 |---|---|
@@ -80,7 +113,7 @@ It cannot reproduce arbitrary programs, reliably parse comments or strings, or v
 2. Select a short snippet in Python, JavaScript, Java or C#. Right-click and choose **Code Doctor: Explain Selection**. With no selection, run the command from the Command Palette to load a sample.
 3. Work in the side panel. Line numbers start at 1 within the selection. Copy any desired edits back yourself.
 
-The extension is distributed directly here. It has not been published to the Marketplace. Version 0.1 targets VS Code 1.85+. The command has been tested with a mock editor. A real VS Code desktop installation still needs confirmation.
+The extension is distributed directly here. It has not been published to the Marketplace. Version 0.2 targets VS Code 1.85+. The command has been tested with a mock editor. A real VS Code desktop installation still needs confirmation.
 
 ## Privacy and storage
 
